@@ -262,7 +262,11 @@
         <div class="section-head reveal">
           <span class="eyebrow">Plans</span>
           <h2>Pick a platform. Pick a plan.</h2>
-          <p class="lead">Monthly plans in USD. Mix platforms anytime.</p>
+          <p class="lead" id="plansLead">Monthly plans in INR (₹). Mix platforms anytime.</p>
+          <div class="currency-toggle" role="tablist" aria-label="Select currency" id="currencyToggle">
+            <button type="button" role="tab" class="curr-btn active" data-curr="INR" aria-selected="true">₹ INR</button>
+            <button type="button" role="tab" class="curr-btn" data-curr="USD" aria-selected="false">$ USD</button>
+          </div>
         </div>
 
         <div class="tabs platform-tabs reveal" role="tablist" aria-label="Platform" id="platformTabs">
@@ -276,9 +280,9 @@
 
         <div class="plans-grid" id="plansGrid" aria-live="polite">
           <!-- rendered by script.js; static fallback below for no-JS -->
-          <article class="plan-card"><span class="plan-kicker">01 · Starter</span><h3>Consistent Presence</h3><div class="plan-price">$450 <small>/ mo</small></div><ul><li>8 Reels a month</li><li>2 carousel posts</li><li>8 Story sets</li><li>Captions, hashtags &amp; scheduling</li></ul><a class="btn btn-ghost btn-block" href="#contact">Choose Starter</a></article>
-          <article class="plan-card featured"><span class="plan-kicker">02 · Growth</span><h3>Audience Growth</h3><div class="plan-price">$890 <small>/ mo</small></div><ul><li>18 Reels with motion graphics</li><li>5 carousels</li><li>20 Story sets</li><li>Hook scripting + bi-weekly reviews</li></ul><a class="btn btn-accent btn-block" href="#contact">Choose Growth</a></article>
-          <article class="plan-card"><span class="plan-kicker">03 · Enterprise</span><h3>Brand Dominance</h3><div class="plan-price">$1,450 <small>/ mo</small></div><ul><li>28 Reels, one every day</li><li>8 carousels &amp; brand assets</li><li>Daily Stories &amp; community care</li><li>Creative director + weekly reports</li></ul><a class="btn btn-ghost btn-block" href="#contact">Choose Enterprise</a></article>
+          <article class="plan-card"><span class="plan-kicker">01 · Starter</span><h3>Consistent Presence</h3><div class="plan-price">₹25,000 <small>/ mo</small></div><ul><li>8 Reels a month</li><li>2 carousel posts</li><li>8 Story sets</li><li>Captions, hashtags &amp; scheduling</li></ul><a class="btn btn-ghost btn-block" href="#contact">Choose Starter</a></article>
+          <article class="plan-card featured"><span class="plan-kicker">02 · Growth</span><h3>Audience Growth</h3><div class="plan-price">₹45,000 <small>/ mo</small></div><ul><li>18 Reels with motion graphics</li><li>5 carousels</li><li>20 Story sets</li><li>Hook scripting + bi-weekly reviews</li></ul><a class="btn btn-accent btn-block" href="#contact">Choose Growth</a></article>
+          <article class="plan-card"><span class="plan-kicker">03 · Enterprise</span><h3>Brand Dominance</h3><div class="plan-price">₹85,000 <small>/ mo</small></div><ul><li>28 Reels, one every day</li><li>8 carousels &amp; brand assets</li><li>Daily Stories &amp; community care</li><li>Creative director + weekly reports</li></ul><a class="btn btn-ghost btn-block" href="#contact">Choose Enterprise</a></article>
           <article class="plan-card custom"><span class="plan-kicker">04 · Custom</span><h3>Build your own</h3><div class="plan-price">Tailored</div><ul><li>Pick your platforms</li><li>Choose your monthly volume</li><li>Mix formats and channels</li><li>Priced together on a call</li></ul><a class="btn btn-ghost btn-block" href="#contact">Enquire</a></article>
         </div>
 
@@ -435,7 +439,7 @@
           </details>
           <details class="acc">
             <summary>How much does it cost?<span class="acc-ic" aria-hidden="true"></span></summary>
-            <div class="acc-body"><p>Plans start at $450 a month. Need something different? We'll build a custom plan with you.</p></div>
+            <div class="acc-body"><p>Plans start at ₹25,000 a month. Need something different? We'll build a custom plan with you.</p></div>
           </details>
         </div>
       </div>

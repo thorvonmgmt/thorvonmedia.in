@@ -87,46 +87,47 @@
     });
   }
 
-  /* ---------- Plans (platform tabs) ---------- */
+  /* ---------- Plans (platform tabs & currency) ---------- */
+  var currentCurrency = 'INR';
   var PLANS = {
     Instagram: {
       line: 'Reels, carousels and Stories, posted on a steady rhythm.',
       tiers: [
-        ['Consistent Presence', '$450', ['8 Reels a month', '2 carousel posts', '8 Story sets', 'Captions, hashtags & scheduling']],
-        ['Audience Growth', '$890', ['18 Reels with motion graphics', '5 carousels', '20 Story sets', 'Hook scripting + bi-weekly reviews']],
-        ['Brand Dominance', '$1,450', ['28 Reels, one every day', '8 carousels & brand assets', 'Daily Stories & community care', 'Creative director + weekly reports']]
+        ['Consistent Presence', { INR: '₹25,000', USD: '$450' }, ['8 Reels a month', '2 carousel posts', '8 Story sets', 'Captions, hashtags & scheduling']],
+        ['Audience Growth', { INR: '₹45,000', USD: '$890' }, ['18 Reels with motion graphics', '5 carousels', '20 Story sets', 'Hook scripting + bi-weekly reviews']],
+        ['Brand Dominance', { INR: '₹85,000', USD: '$1,450' }, ['28 Reels, one every day', '8 carousels & brand assets', 'Daily Stories & community care', 'Creative director + weekly reports']]
       ]
     },
     YouTube: {
       line: 'Shorts every week, plus your long-form polished and packaged.',
       tiers: [
-        ['Channel Foundation', '$450', ['8 Shorts a month', '1 long-form edit (up to 12 min)', '2 thumbnails & titles', 'Channel setup + monthly review']],
-        ['Channel Growth', '$890', ['18 Shorts a month', '3 long-form edits', '4 thumbnails with title tests', 'Creative director + monthly strategy']],
-        ['Channel Authority', '$1,450', ['30 Shorts, one every day', '6 flagship long-form videos', '8 premium thumbnails', 'Full channel management + bi-weekly calls']]
+        ['Channel Foundation', { INR: '₹25,000', USD: '$450' }, ['8 Shorts a month', '1 long-form edit (up to 12 min)', '2 thumbnails & titles', 'Channel setup + monthly review']],
+        ['Channel Growth', { INR: '₹45,000', USD: '$890' }, ['18 Shorts a month', '3 long-form edits', '4 thumbnails with title tests', 'Creative director + monthly strategy']],
+        ['Channel Authority', { INR: '₹85,000', USD: '$1,450' }, ['30 Shorts, one every day', '6 flagship long-form videos', '8 premium thumbnails', 'Full channel management + bi-weekly calls']]
       ]
     },
     LinkedIn: {
       line: 'Posts written in your voice, for founders and leaders.',
       tiers: [
-        ['Professional Presence', '$450', ['4 posts a month, written for you', 'Strong hooks, clean formatting', 'Content calendar & publishing', 'Monthly report']],
-        ['Authority Building', '$890', ['14 posts a month', '2 carousel decks', 'Profile & headline refresh', 'Bi-weekly reviews']],
-        ['Industry Authority', '$1,450', ['22 posts, every weekday', '4 carousel decks', '2 newsletter editions a month', 'Full profile management']]
+        ['Professional Presence', { INR: '₹25,000', USD: '$450' }, ['4 posts a month, written for you', 'Strong hooks, clean formatting', 'Content calendar & publishing', 'Monthly report']],
+        ['Authority Building', { INR: '₹45,000', USD: '$890' }, ['14 posts a month', '2 carousel decks', 'Profile & headline refresh', 'Bi-weekly reviews']],
+        ['Industry Authority', { INR: '₹85,000', USD: '$1,450' }, ['22 posts, every weekday', '4 carousel decks', '2 newsletter editions a month', 'Full profile management']]
       ]
     },
     X: {
       line: 'Daily posts and threads that keep you in the conversation.',
       tiers: [
-        ['Consistent Voice', '$450', ['24 posts a month', '2 breakdown threads', 'Bio & banner copy', 'Monthly growth recap']],
-        ['Audience Expansion', '$890', ['55 posts, every day', '6 breakdown threads', 'Your podcasts & blogs turned into posts', 'Bi-weekly reviews']],
-        ['Category Authority', '$1,450', ['100+ posts, 3–4 a day', '12 long threads & X Articles', 'Repurposed from all your video & audio', 'Full account management + weekly reviews']]
+        ['Consistent Voice', { INR: '₹25,000', USD: '$450' }, ['24 posts a month', '2 breakdown threads', 'Bio & banner copy', 'Monthly growth recap']],
+        ['Audience Expansion', { INR: '₹45,000', USD: '$890' }, ['55 posts, every day', '6 breakdown threads', 'Your podcasts & blogs turned into posts', 'Bi-weekly reviews']],
+        ['Category Authority', { INR: '₹85,000', USD: '$1,450' }, ['100+ posts, 3–4 a day', '12 long threads & X Articles', 'Repurposed from all your video & audio', 'Full account management + weekly reviews']]
       ]
     },
     Reddit: {
       line: 'Genuine, value-first posts in the communities that matter.',
       tiers: [
-        ['Community Foundation', '$450', ['Subreddit research & rules check', '4 value-first posts', 'Comment monitoring', 'Monthly report']],
-        ['Community Expansion', '$890', ['12 posts, guides & teardowns', 'Voice tuned to each community', 'Ongoing comment replies', 'Bi-weekly reports']],
-        ['Community Authority', '$1,450', ['22 guides & discussion threads', 'Founder AMA planning & support', 'Daily brand-mention monitoring', 'Detailed monthly reports']]
+        ['Community Foundation', { INR: '₹25,000', USD: '$450' }, ['Subreddit research & rules check', '4 value-first posts', 'Comment monitoring', 'Monthly report']],
+        ['Community Expansion', { INR: '₹45,000', USD: '$890' }, ['12 posts, guides & teardowns', 'Voice tuned to each community', 'Ongoing comment replies', 'Bi-weekly reports']],
+        ['Community Authority', { INR: '₹85,000', USD: '$1,450' }, ['22 guides & discussion threads', 'Founder AMA planning & support', 'Daily brand-mention monitoring', 'Detailed monthly reports']]
       ]
     }
   };
@@ -138,13 +139,14 @@
     line.textContent = cfg.line;
     var html = cfg.tiers.map(function (t, i) {
       var featured = i === 1;
+      var price = typeof t[1] === 'object' ? t[1][currentCurrency] : t[1];
       return '<article class="plan-card' + (featured ? ' featured' : '') + '" style="animation-delay:' + (i * 60) + 'ms">' +
         (featured ? '<span class="plan-badge">Most popular</span>' : '') +
         '<span class="plan-kicker">0' + (i + 1) + ' · ' + TIER_NAMES[i] + '</span>' +
         '<h3>' + esc(t[0]) + '</h3>' +
-        '<div class="plan-price">' + esc(t[1]) + ' <small>/ mo</small></div>' +
+        '<div class="plan-price">' + esc(price) + ' <small>/ mo</small></div>' +
         '<ul>' + t[2].map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
-        '<a href="#contact" class="btn ' + (featured ? 'btn-accent' : 'btn-ghost') + ' btn-block" data-plan="' + esc(platform + ' · ' + TIER_NAMES[i] + ' (' + t[0] + ', ' + t[1] + '/mo)') + '">Choose ' + TIER_NAMES[i] + '</a>' +
+        '<a href="#contact" class="btn ' + (featured ? 'btn-accent' : 'btn-ghost') + ' btn-block" data-plan="' + esc(platform + ' · ' + TIER_NAMES[i] + ' (' + t[0] + ', ' + price + '/mo)') + '">Choose ' + TIER_NAMES[i] + '</a>' +
         '</article>';
     }).join('');
     html += '<article class="plan-card custom" style="animation-delay:180ms"><span class="plan-kicker">04 · Custom</span><h3>Build your own</h3><div class="plan-price">Tailored</div>' +
@@ -156,6 +158,23 @@
     b.addEventListener('click', function () {
       $$('#platformTabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
       renderPlans(b.dataset.platform);
+    });
+  });
+  $$('#currencyToggle .curr-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('#currencyToggle .curr-btn').forEach(function (x) {
+        x.classList.toggle('active', x === b);
+        x.setAttribute('aria-selected', String(x === b));
+      });
+      currentCurrency = b.dataset.curr;
+      var lead = $('#plansLead');
+      if (lead) {
+        lead.textContent = currentCurrency === 'INR'
+          ? 'Monthly plans in INR (₹). Mix platforms anytime.'
+          : 'Monthly plans in USD ($). Mix platforms anytime.';
+      }
+      var activePlatformBtn = $('#platformTabs button[aria-selected="true"]');
+      renderPlans(activePlatformBtn ? activePlatformBtn.dataset.platform : 'Instagram');
     });
   });
   renderPlans('Instagram');
