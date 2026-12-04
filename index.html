@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thorvon Media — The distribution house for creators and brands</title>
   <meta name="description" content="Thorvon builds dedicated distribution channels around your content, so every story reaches further, on every platform that matters.">
-  <meta name="theme-color" content="#0022D8">
+  <meta name="theme-color" content="#030506">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Thorvon Media — The distribution house for creators and brands">
   <meta property="og:description" content="Dedicated distribution channels around your content, on every platform that matters.">
@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=7.0">
   <link rel="icon" type="image/png" sizes="1024x1024" href="assets/thorvon-media-icon.png?v=7.0">
   <link rel="preload" href="assets/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=8.0">
+  <link rel="stylesheet" href="styles.css?v=9.0">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,9 +38,6 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <a href="https://wa.me/916000156191" target="_blank" rel="noopener noreferrer" class="icon-btn wa-mini" aria-label="WhatsApp our team">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
-        </a>
         <a href="#contact" class="btn btn-accent btn-sm header-cta" data-book>Book a call</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
           <span></span><span></span>
@@ -59,8 +56,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="drawer-actions">
-        <a href="#contact" class="btn btn-accent" data-book>Book a call</a>
-        <a href="https://wa.me/916000156191" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp our team</a>
+        <a href="#contact" class="btn btn-accent btn-lg" data-book>Book a call <span class="arrow">→</span></a>
       </div>
     </div>
   </header>
@@ -72,12 +68,11 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="pill reveal"><img src="assets/thorvon-bolt-transparent.png" alt="" width="220" height="280" class="pill-bolt"> Short-form distribution</span>
           <h1 class="hero-title reveal">The <span class="grad">distribution house</span> for creators and brands.</h1>
           <p class="hero-sub reveal">Thorvon builds dedicated distribution channels around your content, so every story reaches further, on every platform that matters.</p>
           <div class="hero-ctas reveal">
+            <a href="#process" class="btn btn-ghost btn-lg">How it works</a>
             <a href="#contact" class="btn btn-accent btn-lg" data-book>Book a call <span class="arrow">→</span></a>
-            <a href="https://wa.me/916000156191" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp us</a>
           </div>
           <ul class="hero-points reveal" aria-label="What you get">
             <li><span class="tick">✓</span> Your own channels</li>
@@ -446,23 +441,6 @@
       </div>
     </section>
 
-    <!-- ================= WHATSAPP BAND ================= -->
-    <section class="wa-band" aria-label="WhatsApp our team">
-      <div class="container wa-band-row reveal">
-        <div class="wa-band-copy">
-          <span class="wa-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span>
-          <div>
-            <h2>Rather just talk?</h2>
-            <p>Message our team directly on WhatsApp.</p>
-          </div>
-        </div>
-        <div class="wa-band-actions">
-          <a href="https://wa.me/916000156191" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-lg">WhatsApp our team <span class="arrow">→</span></a>
-          <a href="tel:+916000156191" class="btn btn-outline-dark btn-lg">Call +91 60001 56191</a>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= CONTACT ================= -->
     <section class="section contact" id="contact">
       <div class="container contact-grid">
@@ -472,10 +450,6 @@
           <p class="lead">Book a call, send a note, or reach us directly.</p>
 
           <div class="contact-cards">
-            <a class="c-card" href="https://wa.me/916000156191" target="_blank" rel="noopener noreferrer">
-              <span class="c-ic wa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span>
-              <span class="c-txt"><small>WhatsApp</small><strong>WhatsApp our team</strong></span><span class="c-arrow">↗</span>
-            </a>
             <a class="c-card" href="tel:+916000156191">
               <span class="c-ic">☏</span>
               <span class="c-txt"><small>Phone</small><strong>+91 60001 56191</strong></span><span class="c-arrow">↗</span>
@@ -523,16 +497,14 @@
             <label class="field selected-plan" id="selectedPlanField" hidden><span>Selected plan</span><input type="text" name="plan" id="planInput" readonly></label>
             <label class="field"><span>Message</span><textarea name="message" rows="4" placeholder="What are you working on?"></textarea></label>
             <div class="form-actions">
-              <button type="submit" class="btn btn-accent btn-lg" id="submitBtn">Send <span class="arrow">→</span></button>
-              <button type="button" class="btn btn-ghost btn-lg" id="waSend"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Send on WhatsApp</button>
+              <button type="submit" class="btn btn-accent btn-lg btn-block" id="submitBtn">Send <span class="arrow">→</span></button>
             </div>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
           <div class="form-success" id="formSuccess" hidden>
             <span class="success-ic">✓</span>
             <h3>Got it. Thank you.</h3>
-            <p>Your message is with our team. Want a faster reply?</p>
-            <a href="https://wa.me/916000156191" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp our team</a>
+            <p>Your message is with our team. We'll be in touch shortly.</p>
           </div>
         </div>
       </div>
@@ -547,8 +519,7 @@
           <picture><source srcset="assets/thorvon-media-logo-transparent.svg" type="image/svg+xml"><img src="assets/thorvon-media-logo-transparent-1600.png" alt="thorvonmedia" width="1600" height="229" class="footer-logo" loading="lazy"></picture>
           <p>The distribution house for creators and brands.</p>
           <div class="footer-ctas">
-            <a href="https://wa.me/916000156191" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp our team</a>
-            <a href="#contact" class="btn btn-ghost btn-sm" data-book>Book a call</a>
+            <a href="#contact" class="btn btn-accent btn-sm" data-book>Book a call <span class="arrow">→</span></a>
           </div>
         </div>
         <div class="footer-cols">
@@ -569,7 +540,6 @@
           </div>
           <div class="footer-col">
             <span class="footer-h">Direct channels</span>
-            <a href="https://wa.me/916000156191" target="_blank" rel="noopener noreferrer">WhatsApp Business ↗</a>
             <a href="tel:+916000156191">+91 60001 56191</a>
             <a href="mailto:zonack@thorvonmedia.in">zonack@thorvonmedia.in</a>
             <a href="https://www.instagram.com/drishtantab" target="_blank" rel="noopener noreferrer">Instagram (@drishtantab) ↗</a>
@@ -583,12 +553,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Floating WhatsApp -->
-  <a href="https://wa.me/916000156191" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="WhatsApp our team">
-    <span class="wa-float-label">WhatsApp our team</span>
-    <span class="wa-float-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span>
-  </a>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

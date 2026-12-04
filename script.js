@@ -267,9 +267,12 @@
   }
   function setStatus(msg, isErr) { statusEl.textContent = msg; statusEl.classList.toggle('error', !!isErr); }
 
-  $('#waSend').addEventListener('click', function () {
-    window.open(waText(data()), '_blank', 'noopener');
-  });
+  var waSendBtn = $('#waSend');
+  if (waSendBtn) {
+    waSendBtn.addEventListener('click', function () {
+      window.open(waText(data()), '_blank', 'noopener');
+    });
+  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
